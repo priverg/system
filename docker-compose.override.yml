@@ -1,0 +1,14 @@
+services:
+  backend:
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://${DB_HOST:-db}:${DB_PORT:-5432}/${DB_NAME:-seat_booking}
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:-postgres}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:-postgres}
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    volumes:
+      - ./backend/java-spring-boot:/app
+  frontend:
+    environment:
+      - REACT_APP_API_BASE_URL=${BACKEND_URL:-http://localhost:8080}
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
